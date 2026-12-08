@@ -1,0 +1,19 @@
+# Dependencias de Node.js
+node_modules/
+package-lock.json
+
+# Archivos y cachés de Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Variables de entorno (por si las usas a futuro)
+.env
+.env.local
+
+# Archivos del sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+

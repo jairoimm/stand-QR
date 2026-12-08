@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stand de Reseñas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <main class="card">
+    <!-- 1. VISTA CARGA -->
+    <section id="vista-carga">
+      <div class="spinner"></div>
+      <p>Verificando stand...</p>
+    </section>
+
+    <!-- 2. VISTA ACTIVACIÓN / EDICIÓN -->
+    <section id="vista-formulario" class="oculto">
+      <div class="iconos-header">
+        <span class="badge">NFC + QR</span>
+      </div>
+      <h2 id="titulo-form">Activa tu Stand</h2>
+      <p class="subtitulo">Configura el destino de este stand en segundos</p>
+
+      <label for="input-nombre">Nombre del negocio</label>
+      <input type="text" id="input-nombre" placeholder="Ej. Barbería El Corte" required>
+      
+      <label for="input-url">Enlace de reseñas de Google</label>
+      <input type="url" id="input-url" placeholder="https://g.page..." required>
+      
+      <label for="input-pin">Código PIN de seguridad (4 a 6 dígitos)</label>
+      <input type="password" id="input-pin" maxlength="6" inputmode="numeric" placeholder="Crea o ingresa tu PIN" required>
+      
+      <button id="btn-guardar">Guardar y Activar Stand</button>
+    </section>
+
+    <!-- 3. VISTA REDIRECCIÓN -->
+    <section id="vista-redirigiendo" class="oculto">
+      <h2>¡Gracias por visitarnos!</h2>
+      <p>Abriendo reseñas de <strong id="texto-negocio"></strong>...</p>
+      <div class="spinner"></div>
+      <button id="btn-modo-editar" class="secundario">Editar enlace del stand</button>
+    </section>
+
+    <!-- 4. VISTA VERIFICAR PIN -->
+    <section id="vista-pin" class="oculto">
+      <h3>Editar Configuración</h3>
+      <p>Ingresa el PIN de seguridad de este stand</p>
+      <input type="password" id="input-verificar-pin" maxlength="6" inputmode="numeric" placeholder="PIN">
+      <button id="btn-verificar">Confirmar PIN</button>
+      <button id="btn-cancelar-pin" class="secundario">Cancelar</button>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
