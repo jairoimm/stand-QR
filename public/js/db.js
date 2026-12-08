@@ -17,3 +17,14 @@ export async function guardarStand(standId, datos) {
     actualizadoEn: new Date().toISOString()
   });
 }
+
+export async function resetearStand(standId) {
+  const docRef = doc(db, "stands", standId);
+  await setDoc(docRef, {
+    nombreNegocio: "",
+    urlResena: "",
+    pin: "",
+    activo: false,
+    actualizadoEn: new Date().toISOString()
+  });
+}

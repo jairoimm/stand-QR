@@ -24,5 +24,7 @@ export function prepararFormularioEdicion(datos) {
   document.getElementById('input-url').value = datos.urlResena;
   document.getElementById('input-pin').value = datos.pin;
   document.getElementById('btn-guardar').textContent = "Guardar Cambios";
+  const tieneEnlace = Boolean(datos && datos.urlResena && datos.urlResena.trim() !== "");
+  document.getElementById('btn-resetear').classList.toggle('oculto', !tieneEnlace);
   mostrarVista('vista-formulario');
 }

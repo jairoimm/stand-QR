@@ -120,6 +120,17 @@ button.secundario:hover {
   background: transparent;
   color: #111827;
 }
+button.peligro {
+  background-color: #fee2e2;
+  color: #dc2626;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+button.peligro:hover {
+  background-color: #fecaca;
+}
+
 
 .spinner {
   width: 32px;

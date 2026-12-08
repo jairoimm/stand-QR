@@ -1,4 +1,4 @@
-import { obtenerStand, guardarStand } from "./db.js";
+import { obtenerStand, guardarStand, resetearStand } from "./db.js";
 import {
   mostrarVista,
   mostrarMensajeCarga,
@@ -91,5 +91,29 @@ document.getElementById('btn-verificar').addEventListener('click', () => {
 document.getElementById('btn-cancelar-pin').addEventListener('click', () => {
   window.location.reload();
 });
+
+// Botón Restablecer -> Deja el stand en blanco para reutilizarlo
+document.getElementById('btn-resetear').addEventListener('click', async () => {
+  const confirmar = confirm("¿Seguro que deseas borrar la configuración y dejar este stand en blanco?");
+  if (!confirmar) return;
+
+  const btn = document.getElementById('btn-resetear');
+  btn.textContent = "Restableciendo...";
+  btn.disabled = true;
+
+  try {
+    await resetearStand(standId);
+    alert("Stand restablecido. Ya está listo para configurarse de nuevo.");
+    window.location.reload();
+  } catch (error) {
+    console.error("Error al restablecer:", error);
+    alert("No se pudo restablecer el stand.");
+    btn.textContent = "Restablecer stand (Dejar en blanco)";
+    btn.disabled = false;
+  }
+});
+
+
+
 
 iniciar();
